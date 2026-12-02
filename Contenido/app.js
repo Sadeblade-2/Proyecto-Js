@@ -5,6 +5,8 @@
 // APP cargada correctamente en la consola del navegador 
 // =============================================================================
 
+
+// 1.1 Objetos literales
 // Funciones de pintado que se dan hechas (ver ui.js).
 import { pintarFicha, pintarTabla, mostrarEstado } from "./ui.js";
 
@@ -29,7 +31,7 @@ const factura = {
   permiso: "B",
   profesor: "Francisco Javier"
   },
-  cliente: {
+  alumno: {
     nombre: "Juan Fernadez",
     nif: "12331231F",
     email: "juan.fer@ejemplo.com"
@@ -43,7 +45,7 @@ const factura = {
 
 console.log(factura.numero);
 console.log(factura["precioUnitario"]);
-console.log(factura.cliente.email);
+console.log(factura.alumno.email);
 
 const campo = "unidades";
 console.log(factura[campo]);
@@ -58,11 +60,34 @@ const importe = factura.unidades * factura.precioUnitario;
 
 pintarFicha("#ficha-principal", `Factura ${factura.numero}`, {
   Fecha: factura.fecha,
-  Cliente: factura.cliente.nombre,
-  NIF: factura.cliente.nif,
+  Alumno: factura.alumno.nombre,
+  NIF: factura.alumno.nif,
   Proveedor: factura.proveedor.nombre,
   Concepto: factura.concepto,
   Unidades: factura.unidades,
-  "Precio unitario": `${factura.precioUnitario} ${configuracion.moneda}`, // Clave con espacio: va entre comillas
+  "Precio unitario": `${factura.precioUnitario} ${configuracion.moneda}`, 
   Importe: `${importe} ${configuracion.moneda}`
+});
+// 1.2 · Referencias y copia
+
+const alias = factura;
+console.log(alias === factura); // true apunta a el mismo objeto
+
+const copiaSuperficial = { ...factura, numero: "F001-0001" };
+console.log(copiaSuperficial === factura);
+console.log(copiaSuperficial.alumno === factura.alumno); // true
+
+const duplicado = structuredClone(factura);
+duplicado.numero = "F001-0002";
+duplicado.unidades = 1;
+duplicado.alumno.email = "juan.fernandez@ejemplo.com";
+console.log (factura.alumno.email);  
+console.log (duplicado.alumno.email);
+
+pintarFicha("#oferta", `Factura ${duplicado.numero}`, {
+  Alumno: duplicado.alumno.nombre,
+  Email: duplicado.alumno.email,
+  Concepto: duplicado.concepto,
+  Unidades: duplicado.unidades,
+  Importe: `${duplicado.unidades * duplicado.precioUnitario} ${configuracion.moneda}`
 });
